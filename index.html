@@ -35,6 +35,11 @@ main{max-width:980px;margin:0 auto;padding:28px 18px 100px}.home-top{display:fle
 .visit-action.cancel{border-color:#80623f;color:#f0c995}
 .visit-action.delete{border-color:#743f4a;color:#efb1ba}
 .visit-action:disabled{opacity:.5;cursor:wait}
+.visit-actions{display:flex!important;gap:8px;flex-wrap:wrap;margin-top:14px}
+.visit-action{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 13px;font-size:12px}
+.visit-action.cancel{background:#2a211b;border-color:#9a744b;color:#f4d1a5}
+.visit-action.delete{background:#28191e;border-color:#8d4b59;color:#ffc2ca}
+
 </style>
 </head>
 <body>
@@ -60,9 +65,11 @@ main{max-width:980px;margin:0 auto;padding:28px 18px 100px}.home-top{display:fle
 <div class="calendar-selection" id="calendarSelection">Wybierz dzień, aby zobaczyć zaplanowane wizyty.</div>
 </div>
 <div class="card"><h3 id="visitListTitle">Lista wizyt</h3><div id="visitlist" class="empty">Ładowanie kalendarza...</div><button class="btn secondary" onclick="clearCalendarSelection()">Pokaż wszystkie wizyty</button><button class="btn secondary" onclick="loadVisits()">Odśwież kalendarz</button></div></section>
-<section id="receipts" class="section"><button class="back" onclick="home()">← Strona główna</button><h2>Rachunki i dokumenty</h2><p class="sub">Prosty rachunek po angielsku dla MJ MOTOR SERVICES. Bez pozycji VAT.</p><div class="card"><h3>Nowy rachunek</h3><label>Receipt number</label><input id="rnumber" placeholder="np. MJ-0001"><label>Date</label><input id="rdate" type="date"><label>Customer name</label><input id="rname" placeholder="Customer name"><div class="row"><div><label>Vehicle make & model</label><input id="rvehicle" placeholder="Vehicle"></div><div><label>Vehicle registration</label><input id="rreg" placeholder="Registration"></div></div><label>Description of work</label><textarea id="rwork" placeholder="Description of work"></textarea><label>Parts supplied by</label><select id="rparts"><option>Workshop</option><option>Customer</option><option>No parts used</option></select><label>Total amount (£)</label><input id="ramount" type="number" min="0" step="0.01" placeholder="0.00"><div class="row"><div><label>Payment status</label><select id="rstatus"><option>Paid</option><option>Unpaid</option></select></div><div><label>Payment method</label><select id="rmethod"><option>Cash</option><option>Bank transfer</option><option>Card</option><option>Other</option></select></div></div><div class="note">Rachunki nie są zapisywane w systemie.</div></div></section>
+<section id="receipts" class="section"><button class="back" onclick="home()">← Strona główna</button><h2>Rachunki i dokumenty</h2><p class="sub">Prosty rachunek po angielsku dla MJ MOTOR SERVICES. Bez pozycji VAT.</p><div class="card"><h3>Nowy rachunek</h3><label>Receipt number</label><input id="rnumber" placeholder="np. MJ-0001"><label>Date</label><input id="rdate" type="date"><label>Customer name</label><input id="rname" placeholder="Customer name"><div class="row"><div><label>Vehicle make & model</label><input id="rvehicle" placeholder="Vehicle"></div><div><label>Vehicle registration</label><input id="rreg" placeholder="Registration"></div></div><label>Description of work</label><textarea id="rwork" placeholder="Description of work"></textarea><label>Parts supplied by</label><select id="rparts"><option>Workshop</option><option>Customer</option><option>No parts used</option></select><label>Total amount (£)</label><input id="ramount" type="number" min="0" step="0.01" placeholder="0.00"><div class="row"><div><label>Payment status</label><select id="rstatus"><option>Paid</option><option>Unpaid</option></select></div><div><label>Payment method</label><select id="rmethod"><option>Cash</option><option>Bank transfer</option><option>Card</option><option>Other</option></select></div></div><button class="btn" type="button" onclick="generateReceipt()">Generate receipt / Print</button>
+<div id="receiptMessage" class="note" role="status">Po wygenerowaniu otworzy się osobna, gotowa do druku strona rachunku. Dokument nie będzie zapisywany w systemie.</div>
+<div class="note">Rachunki nie są zapisywane w systemie.</div></div></section>
 </main></div>
-<footer><span>DUNO / MJ MOTOR SERVICES / 0.5</span></footer>
+<footer><span>DUNO / MJ MOTOR SERVICES / 0.6</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('loginMessage').textContent='Nie udało się załadować biblioteki połączenia. Odśwież stronę.'"></script>
 <script>
 const SUPABASE_URL = 'https://ypdrhdwfphccwgrspqxg.supabase.co';
@@ -183,6 +190,67 @@ async function loadVisits(){
  if(error){el.textContent='Nie udało się pobrać wizyt: '+error.message;return;}
  allVisits=data||[];renderCalendar();renderVisitList();
 }
+
+function generateReceipt(){
+ const fields = {
+  number: val('rnumber'),
+  date: val('rdate'),
+  customer: val('rname'),
+  vehicle: val('rvehicle'),
+  registration: val('rreg'),
+  work: val('rwork'),
+  parts: val('rparts'),
+  amount: val('ramount'),
+  status: val('rstatus'),
+  method: val('rmethod')
+ };
+ if(!fields.number || !fields.date || !fields.customer || !fields.work || !fields.amount){
+  message('receiptMessage','Uzupełnij numer rachunku, datę, dane klienta, opis prac i kwotę.');
+  return;
+ }
+ const amount = Number(fields.amount);
+ if(!Number.isFinite(amount) || amount < 0){
+  message('receiptMessage','Wpisz prawidłową kwotę.');
+  return;
+ }
+ const dateText = new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(fields.date+'T12:00:00'));
+ const esc = safe;
+ const printWindow = window.open('', '_blank');
+ if(!printWindow){
+  message('receiptMessage','Przeglądarka zablokowała nowe okno. Zezwól na wyskakujące okna dla tej strony i spróbuj ponownie.');
+  return;
+ }
+ const documentHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Receipt ${esc(fields.number)}</title>
+ <style>
+ *{box-sizing:border-box}body{margin:0;background:#f1f1f1;color:#171717;font:15px Arial,sans-serif}
+ .sheet{max-width:800px;min-height:100vh;margin:24px auto;padding:54px 58px;background:#fff}
+ .top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid #292333;padding-bottom:22px}
+ h1{font-size:28px;letter-spacing:2px;margin:0 0 8px}.seller{font-size:14px;color:#555;line-height:1.6}
+ .meta{text-align:right;line-height:1.7}.meta strong{display:block;font-size:18px}
+ h2{font-size:17px;margin:32px 0 10px;text-transform:uppercase;letter-spacing:1px}
+ .details{line-height:1.8}.work{margin-top:30px;padding:18px;border:1px solid #ddd;min-height:110px;white-space:pre-wrap;line-height:1.6}
+ .total{margin:28px 0 0 auto;width:260px;border-top:2px solid #292333;padding-top:14px;text-align:right}
+ .total span{display:block;color:#555;font-size:13px}.total strong{font-size:28px}
+ .bottom{margin-top:54px;padding-top:16px;border-top:1px solid #ddd;color:#666;font-size:12px;line-height:1.6}
+ .print{display:block;margin:22px auto;padding:13px 22px;background:#56376b;color:white;border:0;border-radius:8px;font-size:15px}
+ @media print{body{background:#fff}.sheet{margin:0;max-width:none;min-height:0;padding:18mm 16mm}.print{display:none}}
+ @media(max-width:600px){.sheet{margin:0;padding:28px 22px}.top{flex-direction:column}.meta{text-align:left}}
+ </style></head><body><main class="sheet">
+ <div class="top"><div><h1>MJ MOTOR SERVICES</h1><div class="seller">Vehicle repair and maintenance</div></div>
+ <div class="meta"><strong>RECEIPT</strong>Receipt No: ${esc(fields.number)}<br>Date: ${esc(dateText)}</div></div>
+ <h2>Customer details</h2><div class="details">${esc(fields.customer)}</div>
+ <h2>Vehicle</h2><div class="details">${esc(fields.vehicle || '—')}<br>Registration: ${esc(fields.registration || '—')}</div>
+ <h2>Description of work</h2><div class="work">${esc(fields.work)}</div>
+ <div class="details" style="margin-top:18px;line-height:1.8">Parts supplied by: ${esc(fields.parts)}<br>Payment status: ${esc(fields.status)}<br>Payment method: ${esc(fields.method)}</div>
+ <div class="total"><span>TOTAL AMOUNT</span><strong>£${amount.toFixed(2)}</strong></div>
+ <div class="bottom">Thank you for your business.<br>MJ MOTOR SERVICES</div>
+ </main><button class="print" onclick="window.print()">Print / Save as PDF</button></body></html>`;
+ printWindow.document.open();
+ printWindow.document.write(documentHtml);
+ printWindow.document.close();
+ message('receiptMessage','Rachunek został wygenerowany w nowej karcie. Wybierz Print / Save as PDF.');
+}
+
 init();
 </script>
 </body></html>
