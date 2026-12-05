@@ -29,6 +29,12 @@ main{max-width:980px;margin:0 auto;padding:28px 18px 100px}.home-top{display:fle
 .calendar-dot{width:6px;height:6px;border-radius:50%;background:#c99bea;display:inline-block}
 .calendar-selection{font-size:11px;color:#d8c8e5;margin-top:12px;min-height:16px}
 @media(max-width:520px){.calendar-weekdays,.calendar-grid{gap:5px}.calendar-day{min-height:40px;border-radius:8px}}
+
+.visit-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.visit-action{border:1px solid #59476a;border-radius:9px;background:#191520;color:#e9dff1;padding:8px 11px;font:inherit;font-size:11px;font-weight:650;cursor:pointer}
+.visit-action.cancel{border-color:#80623f;color:#f0c995}
+.visit-action.delete{border-color:#743f4a;color:#efb1ba}
+.visit-action:disabled{opacity:.5;cursor:wait}
 </style>
 </head>
 <body>
@@ -56,7 +62,7 @@ main{max-width:980px;margin:0 auto;padding:28px 18px 100px}.home-top{display:fle
 <div class="card"><h3 id="visitListTitle">Lista wizyt</h3><div id="visitlist" class="empty">Ładowanie kalendarza...</div><button class="btn secondary" onclick="clearCalendarSelection()">Pokaż wszystkie wizyty</button><button class="btn secondary" onclick="loadVisits()">Odśwież kalendarz</button></div></section>
 <section id="receipts" class="section"><button class="back" onclick="home()">← Strona główna</button><h2>Rachunki i dokumenty</h2><p class="sub">Prosty rachunek po angielsku dla MJ MOTOR SERVICES. Bez pozycji VAT.</p><div class="card"><h3>Nowy rachunek</h3><label>Receipt number</label><input id="rnumber" placeholder="np. MJ-0001"><label>Date</label><input id="rdate" type="date"><label>Customer name</label><input id="rname" placeholder="Customer name"><div class="row"><div><label>Vehicle make & model</label><input id="rvehicle" placeholder="Vehicle"></div><div><label>Vehicle registration</label><input id="rreg" placeholder="Registration"></div></div><label>Description of work</label><textarea id="rwork" placeholder="Description of work"></textarea><label>Parts supplied by</label><select id="rparts"><option>Workshop</option><option>Customer</option><option>No parts used</option></select><label>Total amount (£)</label><input id="ramount" type="number" min="0" step="0.01" placeholder="0.00"><div class="row"><div><label>Payment status</label><select id="rstatus"><option>Paid</option><option>Unpaid</option></select></div><div><label>Payment method</label><select id="rmethod"><option>Cash</option><option>Bank transfer</option><option>Card</option><option>Other</option></select></div></div><div class="note">Rachunki nie są zapisywane w systemie.</div></div></section>
 </main></div>
-<footer><span>DUNO / MJ MOTOR SERVICES / 0.3</span></footer>
+<footer><span>DUNO / MJ MOTOR SERVICES / 0.5</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('loginMessage').textContent='Nie udało się załadować biblioteki połączenia. Odśwież stronę.'"></script>
 <script>
 const SUPABASE_URL = 'https://ypdrhdwfphccwgrspqxg.supabase.co';
@@ -150,7 +156,25 @@ function renderVisitList(){
  const rows=selectedCalendarDate?allVisits.filter(x=>String(x.appointment_date).slice(0,10)===selectedCalendarDate):allVisits;
  $('visitListTitle').textContent=selectedCalendarDate?'Wizyty wybranego dnia':'Lista wizyt';
  if(!rows.length){el.innerHTML=`<div class="empty">${selectedCalendarDate?'Brak wizyt w wybranym dniu.':'Brak zaplanowanych wizyt.'}</div>`;return;}
- el.innerHTML=rows.map(x=>`<div class="item"><b>${safe(x.appointment_date)} ${safe(x.appointment_time||'')} — ${safe(x.customer_name)}</b><small>${safe([x.vehicle_make,x.vehicle_model].filter(Boolean).join(' '))} • ${safe(x.vehicle_registration||'Brak rejestracji')} • ${x.amount==null?'':('£'+safe(x.amount))} • ${safe(x.status)} • ${safe(x.payment_status)}<br>${safe(x.customer_phone||'')}<br>${safe(x.work_description||'')}<br>${safe(x.notes||'')}</small></div>`).join('');
+ el.innerHTML=rows.map(x=>`<div class="item"><b>${safe(x.appointment_date)} ${safe(x.appointment_time||'')} — ${safe(x.customer_name)}</b><small>${safe([x.vehicle_make,x.vehicle_model].filter(Boolean).join(' '))} • ${safe(x.vehicle_registration||'Brak rejestracji')} • ${x.amount==null?'':('£'+safe(x.amount))} • ${safe(x.status)} • ${safe(x.payment_status)}<br>${safe(x.customer_phone||'')}<br>${safe(x.work_description||'')}<br>${safe(x.notes||'')}</small><div class="visit-actions">${x.status!=='Anulowane'?`<button type="button" class="visit-action cancel" onclick="cancelVisit('${String(x.id).replace(/'/g, '')}')">Anuluj wizytę</button>`:`<span class="visit-action" aria-label="Wizyta anulowana">Wizyta anulowana</span>`}<button type="button" class="visit-action delete" onclick="deleteVisit('${String(x.id).replace(/'/g, '')}')">Usuń na stałe</button></div></div>`).join('');
+}
+async function cancelVisit(id){
+ const visit=allVisits.find(v=>String(v.id)===String(id));
+ if(!visit||!db||!currentUser)return;
+ if(!confirm(`Anulować wizytę klienta ${visit.customer_name} z dnia ${visit.appointment_date}? Wpis pozostanie w historii.`))return;
+ const {error}=await db.from('calendar_clients').update({status:'Anulowane'}).eq('id',id);
+ if(error){message('calendarMessage','Nie udało się anulować wizyty: '+error.message);return;}
+ message('calendarMessage','Wizyta została anulowana. Pozostaje w historii.');
+ await loadVisits();
+}
+async function deleteVisit(id){
+ const visit=allVisits.find(v=>String(v.id)===String(id));
+ if(!visit||!db||!currentUser)return;
+ if(!confirm(`Usunąć na stałe wizytę klienta ${visit.customer_name} z dnia ${visit.appointment_date}? Tej operacji nie można cofnąć.`))return;
+ const {error}=await db.from('calendar_clients').delete().eq('id',id);
+ if(error){message('calendarMessage','Nie udało się usunąć wizyty: '+error.message);return;}
+ message('calendarMessage','Wizyta została usunięta.');
+ await loadVisits();
 }
 async function loadVisits(){
  const el=$('visitlist');if(!el)return;if(!db||!currentUser){el.textContent='Zaloguj się, aby zobaczyć kalendarz.';return;}
