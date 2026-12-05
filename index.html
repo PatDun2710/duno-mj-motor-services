@@ -6,37 +6,101 @@
 <meta name="theme-color" content="#08080d">
 <title>DUNO | MJ MOTOR SERVICES</title>
 <style>
-:root{--bg:#07070b;--panel:#111118;--panel2:#171720;--line:#30263f;--purple:#a855f7;--purple2:#7134b7;--text:#f4f1f8;--muted:#aaa4b5;--silver:#c9c8d1;--green:#55d69a;--red:#ff7474}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#241333 0,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:#09090eee;backdrop-filter:blur(16px);border-bottom:1px solid #28202f;padding:14px 16px}
-.brand{display:flex;align-items:center;gap:11px}.logo-img{width:82px;height:82px;object-fit:contain;display:block;filter:drop-shadow(0 0 10px #7d35ad55)}
-.brandname{font-size:19px;font-weight:750;letter-spacing:1.4px}.tag{font-size:9px;letter-spacing:2px;color:#c6a1e8;margin-top:4px}.workshop{margin-left:auto;text-align:right;font-size:13px;font-weight:750;letter-spacing:1px;color:#e7e1ec}.workshop small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
-main{max-width:760px;margin:0 auto;padding:18px 15px 95px}.hero{padding:18px 17px;border:1px solid #49305f;border-radius:20px;background:linear-gradient(135deg,#17101f,#0d0d13 65%);box-shadow:0 10px 35px #0008;margin-bottom:18px}
-.eyebrow{font-size:10px;letter-spacing:2px;color:#c79be9}.hero h1{font-size:23px;line-height:1.2;margin:8px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{background:linear-gradient(145deg,#171720,#0e0e14);border:1px solid #33283e;border-radius:17px;padding:16px 14px;min-height:142px;text-align:left;color:var(--text);cursor:pointer;box-shadow:0 6px 18px #0005}
-.tile:active,.tile.active{border-color:#a855f7;box-shadow:0 0 18px #8b35c655}.ico{width:38px;height:38px;border-radius:12px;border:1px solid #70459a;color:#d6b4fa;display:grid;place-items:center;font-size:20px;margin-bottom:12px;background:#1c1228}.tile b{display:block;font-size:15px;margin-bottom:6px}.tile span{font-size:11px;color:var(--muted);line-height:1.4}
-.section{display:none}.section.active{display:block}.back{border:0;background:none;color:#c99bf2;padding:4px 0 14px;font-size:13px;cursor:pointer}.section h2{font-size:22px;margin:0 0 6px}.sub{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.45}
-.card{background:var(--panel);border:1px solid #30283a;border-radius:17px;padding:16px;margin:12px 0}.card h3{font-size:15px;margin:0 0 12px}
-label{display:block;font-size:12px;color:#d5cfdd;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #393344;border-radius:11px;background:#09090f;color:var(--text);padding:12px;font:inherit;font-size:14px;outline:none}textarea{min-height:90px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:#a855f7;box-shadow:0 0 0 2px #a855f722}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:1px solid #9c5dd0;background:linear-gradient(135deg,#7134a8,#48216d);color:white;padding:12px 15px;border-radius:11px;font-weight:700;font-size:13px;margin-top:14px;cursor:pointer;width:100%}.btn.secondary{background:#17131e;border-color:#50415f;color:#e9dff2}.note{color:#aaa2b2;font-size:11px;line-height:1.5;margin-top:10px}.result{white-space:pre-wrap;color:#e6ddec;font-size:13px;line-height:1.55;background:#0b0a10;border:1px solid #49315f;border-radius:12px;padding:13px;margin-top:14px;display:none}
-.item{padding:12px 0;border-bottom:1px solid #2a2531;font-size:13px}.item:last-child{border:0}.item small{display:block;color:var(--muted);margin-top:4px}.empty{color:var(--muted);font-size:13px;padding:12px 0}
-footer{position:fixed;bottom:0;left:0;right:0;background:#09090ff2;backdrop-filter:blur(14px);border-top:1px solid #2b2234;padding:10px 15px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
-footer span{font-size:10px;color:#8e8797;letter-spacing:1px}
-@media(min-width:600px){main{padding-top:26px}.grid{gap:14px}.tile{min-height:160px;padding:20px}}
+:root{
+ --bg:#08080c;--surface:#111117;--surface2:#15151d;--surface3:#1b1a23;
+ --line:#292631;--line2:#40334f;--purple:#a879d2;--purple-soft:#c6a6e3;
+ --text:#f2f0f5;--muted:#a29daa;--silver:#c9c6d0;--green:#65c99b;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -24%,#24152f 0,transparent 48%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:10;background:rgba(8,8,12,.94);backdrop-filter:blur(18px);border-bottom:1px solid #29232f;padding:12px 18px}
+.brand{max-width:980px;margin:auto;display:flex;align-items:center;gap:16px;min-height:66px}
+.logo-img{width:68px;height:68px;object-fit:contain;display:block;flex:0 0 auto;filter:drop-shadow(0 0 13px #8c4ab733)}
+.brand-divider{height:38px;width:1px;background:linear-gradient(transparent,#51415f,transparent)}
+.brand-meta{margin-left:auto;text-align:right}
+.workshop{font-size:13px;font-weight:750;letter-spacing:1.5px;color:#f0edf3}
+.workshop small{display:block;color:var(--muted);font-size:11px;font-weight:400;letter-spacing:.5px;margin-top:5px}
+main{max-width:980px;margin:0 auto;padding:28px 18px 100px}
+.home-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:8px 0 22px}
+.eyebrow{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--purple-soft);font-weight:650}
+.home-top h1{font-size:clamp(25px,5vw,34px);line-height:1.12;letter-spacing:-.7px;margin:8px 0 0;font-weight:650}
+.home-intro{max-width:360px;color:var(--muted);font-size:12px;line-height:1.55;text-align:right;margin:0 0 2px}
+.section-label{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:#d8d3df;font-size:11px;font-weight:650;letter-spacing:1.3px;text-transform:uppercase}
+.section-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#3b3145,transparent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tile{position:relative;display:flex;align-items:flex-start;gap:15px;width:100%;min-height:130px;padding:20px 18px;background:linear-gradient(145deg,rgba(24,23,31,.98),rgba(14,14,19,.98));border:1px solid #302b38;border-radius:15px;text-align:left;color:var(--text);cursor:pointer;transition:border-color .18s,transform .18s,background .18s;box-shadow:0 9px 24px #0003}
+.tile:after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#8d5bb0aa,transparent);opacity:0;transition:opacity .18s}
+.tile:hover,.tile:focus-visible{border-color:#76548f;background:linear-gradient(145deg,#1d1924,#111117);outline:none}
+.tile:hover:after,.tile:focus-visible:after{opacity:1}
+.tile:active{transform:scale(.99)}
+.ico{width:43px;height:43px;flex:0 0 43px;border-radius:12px;border:1px solid #5d456e;color:#d4b8eb;display:grid;place-items:center;background:linear-gradient(145deg,#21182a,#14121a)}
+.ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.tile-copy{min-width:0;padding-top:2px}
+.tile b{display:block;font-size:15px;font-weight:650;letter-spacing:-.15px;margin:0 0 7px}
+.tile span{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.tile-arrow{margin-left:auto;color:#80758c;font-size:17px;align-self:center;padding-left:4px}
+.version-note{display:flex;align-items:flex-start;gap:9px;color:#898391;font-size:10px;line-height:1.5;margin:17px 1px 0}
+.version-note:before{content:"i";display:grid;place-items:center;flex:0 0 15px;height:15px;border:1px solid #635070;border-radius:50%;font-size:9px;color:#b99bd0}
+.section{display:none}.section.active{display:block}
+.back{border:0;background:none;color:var(--purple-soft);padding:2px 0 17px;font-size:12px;cursor:pointer}
+.section h2{font-size:25px;letter-spacing:-.5px;margin:0 0 6px;font-weight:650}
+.sub{font-size:12px;color:var(--muted);margin:0 0 20px;line-height:1.55;max-width:650px}
+.card{background:linear-gradient(145deg,#14131a,#101015);border:1px solid #302b38;border-radius:15px;padding:18px;margin:13px 0;box-shadow:0 8px 22px #0002}
+.card h3{font-size:14px;font-weight:650;letter-spacing:.1px;margin:0 0 12px}
+label{display:block;font-size:11px;font-weight:550;color:#d1cbd8;margin:13px 0 6px}
+input,textarea,select{width:100%;border:1px solid #393441;border-radius:9px;background:#0a0a0f;color:var(--text);padding:12px;font:inherit;font-size:13px;outline:none}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:#9165b0;box-shadow:0 0 0 2px #a879d21c}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.btn{border:1px solid #8b65a6;background:linear-gradient(135deg,#70468c,#4b315e);color:white;padding:12px 15px;border-radius:9px;font-weight:650;font-size:12px;margin-top:15px;cursor:pointer;width:100%}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{background:#17151d;border-color:#51465c;color:#e9e2ef}
+.note{color:#928b99;font-size:10px;line-height:1.55;margin-top:10px}
+.result{white-space:pre-wrap;color:#e6ddec;font-size:12px;line-height:1.55;background:#0b0a10;border:1px solid #49315f;border-radius:10px;padding:13px;margin-top:14px;display:none}
+.item{padding:13px 0;border-bottom:1px solid #2a2531;font-size:12px}.item:last-child{border:0}
+.item small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
+.empty{color:var(--muted);font-size:12px;padding:12px 0}
+footer{position:fixed;bottom:0;left:0;right:0;background:rgba(8,8,12,.95);backdrop-filter:blur(16px);border-top:1px solid #29232f;padding:11px 15px calc(11px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:10}
+footer span{font-size:9px;color:#77717f;letter-spacing:1.4px}
+@media(max-width:520px){
+ header{padding:9px 13px}.brand{gap:11px;min-height:60px}.logo-img{width:61px;height:61px}.brand-divider{height:32px}
+ .workshop{font-size:11px;letter-spacing:1px}.workshop small{font-size:10px}
+ main{padding:24px 15px 88px}.home-top{display:block;margin:7px 0 21px}.home-intro{text-align:left;margin-top:9px;max-width:330px}
+ .grid{gap:10px}.tile{display:block;min-height:154px;padding:15px 13px;border-radius:13px}.ico{width:38px;height:38px;margin-bottom:12px}.tile b{font-size:13px;line-height:1.3}.tile span{font-size:10px;line-height:1.45}.tile-arrow{display:none}
+ .card{padding:15px}.row{gap:8px}
+}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tile{min-height:145px;padding:23px}.tile b{font-size:16px}.tile span{font-size:13px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="logo-img" src="duno-logo.jpeg" alt="Logo DUNO Intelligent System"><div class="workshop">MJ MOTOR SERVICES<small>Platforma warsztatowa</small></div></div></header>
+<header><div class="brand"><img class="logo-img" src="duno-logo.jpeg" alt="DUNO Intelligent System"><div class="brand-divider"></div><div class="brand-meta"><div class="workshop">MJ MOTOR SERVICES<small>System obsługi warsztatu</small></div></div></div></header>
 <main>
 <div id="home">
- <div class="hero"><div class="eyebrow">SYSTEM OBSŁUGI WARSZTATU</div><h1>MJ MOTOR SERVICES</h1><p>Diagnostyka usterek, kosztorysy, obsługa klientów i dokumenty w jednym miejscu.</p></div>
- <div class="grid">
-  <button class="tile" onclick="show('diag')"><div class="ico">⌕</div><b>Diagnostyka</b><span>Wpisz kod błędu lub opisz objawy samochodu.</span></button>
-  <button class="tile" onclick="show('cost')"><div class="ico">⚒</div><b>Kosztorys napraw</b><span>Ceny części, czas pracy i warianty wyceny UK.</span></button>
-  <button class="tile" onclick="show('calendar')"><div class="ico">▦</div><b>Kalendarz i klienci</b><span>Wizyty, dane klientów i historia pojazdów.</span></button>
-  <button class="tile" onclick="show('receipts')"><div class="ico">£</div><b>Rachunki i dokumenty</b><span>Rachunki po angielsku, bez VAT.</span></button>
+ <div class="home-top">
+  <div><div class="eyebrow">MJ MOTOR SERVICES</div><h1>Panel główny</h1></div>
+  <p class="home-intro">Zarządzanie pracą warsztatu w jednym miejscu.</p>
  </div>
- <p class="note">Wersja 0.1 – prototyp interfejsu. Dane zapisują się wyłącznie w tej przeglądarce na tym urządzeniu.</p>
+ <div class="section-label">Moduły systemu</div>
+ <div class="grid">
+  <button class="tile" onclick="show('diag')">
+   <div class="ico"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></div>
+   <div class="tile-copy"><b>Diagnostyka</b><span>Kody usterek, objawy i uporządkowana analiza problemu.</span></div><span class="tile-arrow">›</span>
+  </button>
+  <button class="tile" onclick="show('cost')">
+   <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5 15.8 7.7l2.5 2.5L6.5 22H4z"/><path d="m13.8 5.7 2-2a2 2 0 0 1 2.8 0l1.7 1.7a2 2 0 0 1 0 2.8l-2 2"/><path d="m3 21 3-1"/></svg></div>
+   <div class="tile-copy"><b>Kosztorys napraw</b><span>Wycena części, robocizny i wariantów napraw w UK.</span></div><span class="tile-arrow">›</span>
+  </button>
+  <button class="tile" onclick="show('calendar')">
+   <div class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16.5h3M14 13h2.5"/></svg></div>
+   <div class="tile-copy"><b>Kalendarz i klienci</b><span>Terminy, dane klientów i historia obsługiwanych pojazdów.</span></div><span class="tile-arrow">›</span>
+  </button>
+  <button class="tile" onclick="show('receipts')">
+   <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V21l-2-1.3L15 21l-2-1.3L11 21l-2-1.3L7 21l-1-1z"/><path d="M14.5 3.5v5h4.5M9 12h6M9 15.5h6"/><path d="M9.2 8.5h2.4"/></svg></div>
+   <div class="tile-copy"><b>Rachunki i dokumenty</b><span>Tworzenie rachunków dla klientów i historia dokumentów.</span></div><span class="tile-arrow">›</span>
+  </button>
+ </div>
+ <p class="version-note">Wersja demonstracyjna. Dane są obecnie zapisywane lokalnie w tej przeglądarce. Wspólna baza warsztatu zostanie podłączona w kolejnym etapie.</p>
 </div>
 
 <section id="diag" class="section">
@@ -63,7 +127,7 @@ footer span{font-size:10px;color:#8e8797;letter-spacing:1px}
 <div class="card"><h3>Zapisane rachunki</h3><div id="receiptlist" class="empty">Brak rachunków.</div></div>
 </section>
 </main>
-<footer><span>DUNO • MJ MOTOR SERVICES • WERSJA 0.1</span></footer>
+<footer><span>DUNO  /  MJ MOTOR SERVICES  /  0.2</span></footer>
 <script>
 const keys={diag:'duno_diag',cost:'duno_cost',visits:'duno_visits',receipts:'duno_receipts'};
 function get(k){try{return JSON.parse(localStorage.getItem(keys[k])||'[]')}catch(e){return[]}}
