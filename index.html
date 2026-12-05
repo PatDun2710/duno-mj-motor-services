@@ -9,8 +9,8 @@
 :root{--bg:#07070b;--panel:#111118;--panel2:#171720;--line:#30263f;--purple:#a855f7;--purple2:#7134b7;--text:#f4f1f8;--muted:#aaa4b5;--silver:#c9c8d1;--green:#55d69a;--red:#ff7474}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#241333 0,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 header{position:sticky;top:0;z-index:5;background:#09090eee;backdrop-filter:blur(16px);border-bottom:1px solid #28202f;padding:14px 16px}
-.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border:1px solid #a77ad2;border-radius:13px;display:grid;place-items:center;color:#e6d8ff;font-weight:900;font-size:27px;text-shadow:0 0 12px #a855f7;box-shadow:inset 0 0 14px #54247a,0 0 12px #54247a}
-.brandname{font-size:19px;font-weight:750;letter-spacing:2px}.tag{font-size:9px;letter-spacing:3px;color:#c6a1e8;margin-top:2px}.workshop{margin-left:auto;text-align:right;font-size:11px;font-weight:700;letter-spacing:.6px;color:#e7e1ec}.workshop small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.brand{display:flex;align-items:center;gap:11px}.logo-img{width:82px;height:82px;object-fit:contain;display:block;filter:drop-shadow(0 0 10px #7d35ad55)}
+.brandname{font-size:19px;font-weight:750;letter-spacing:1.4px}.tag{font-size:9px;letter-spacing:2px;color:#c6a1e8;margin-top:4px}.workshop{margin-left:auto;text-align:right;font-size:13px;font-weight:750;letter-spacing:1px;color:#e7e1ec}.workshop small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
 main{max-width:760px;margin:0 auto;padding:18px 15px 95px}.hero{padding:18px 17px;border:1px solid #49305f;border-radius:20px;background:linear-gradient(135deg,#17101f,#0d0d13 65%);box-shadow:0 10px 35px #0008;margin-bottom:18px}
 .eyebrow{font-size:10px;letter-spacing:2px;color:#c79be9}.hero h1{font-size:23px;line-height:1.2;margin:8px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{background:linear-gradient(145deg,#171720,#0e0e14);border:1px solid #33283e;border-radius:17px;padding:16px 14px;min-height:142px;text-align:left;color:var(--text);cursor:pointer;box-shadow:0 6px 18px #0005}
@@ -26,7 +26,7 @@ footer span{font-size:10px;color:#8e8797;letter-spacing:1px}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark">D</div><div><div class="brandname">DUNO</div><div class="tag">INTELLIGENT SYSTEM</div></div><div class="workshop">MJ MOTOR SERVICES<small>Platforma warsztatowa</small></div></div></header>
+<header><div class="brand"><img class="logo-img" src="duno-logo.jpeg" alt="Logo DUNO Intelligent System"><div class="workshop">MJ MOTOR SERVICES<small>Platforma warsztatowa</small></div></div></header>
 <main>
 <div id="home">
  <div class="hero"><div class="eyebrow">SYSTEM OBSŁUGI WARSZTATU</div><h1>MJ MOTOR SERVICES</h1><p>Diagnostyka usterek, kosztorysy, obsługa klientów i dokumenty w jednym miejscu.</p></div>
