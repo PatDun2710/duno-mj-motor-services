@@ -1,253 +1,763 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08080d">
-<title>DUNO | MJ MOTOR SERVICES</title>
-<style>
-:root{--bg:#08080c;--surface:#111117;--surface2:#15151d;--surface3:#1b1a23;--line:#292631;--line2:#40334f;--purple:#a879d2;--purple-soft:#c6a6e3;--text:#f2f0f5;--muted:#a29daa;--silver:#c9c6d0;--green:#65c99b}
-*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -24%,#24152f 0,transparent 48%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-header{position:sticky;top:0;z-index:10;background:rgba(8,8,12,.94);backdrop-filter:blur(18px);border-bottom:1px solid #29232f;padding:12px 18px}.brand{max-width:980px;margin:auto;display:flex;align-items:center;gap:16px;min-height:66px}.logo-img{width:68px;height:68px;object-fit:contain;display:block;flex:0 0 auto;filter:drop-shadow(0 0 13px #8c4ab733)}.brand-divider{height:38px;width:1px;background:linear-gradient(transparent,#51415f,transparent)}.brand-meta{margin-left:auto;text-align:right}.workshop{font-size:13px;font-weight:750;letter-spacing:1.5px;color:#f0edf3}.workshop small{display:block;color:var(--muted);font-size:11px;font-weight:400;letter-spacing:.5px;margin-top:5px}
-main{max-width:980px;margin:0 auto;padding:28px 18px 100px}.home-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:8px 0 22px}.eyebrow{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--purple-soft);font-weight:650}.home-top h1{font-size:clamp(25px,5vw,34px);line-height:1.12;letter-spacing:-.7px;margin:8px 0 0;font-weight:650}.home-intro{max-width:360px;color:var(--muted);font-size:12px;line-height:1.55;text-align:right;margin:0 0 2px}.section-label{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:#d8d3df;font-size:11px;font-weight:650;letter-spacing:1.3px;text-transform:uppercase}.section-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#3b3145,transparent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{position:relative;display:flex;align-items:flex-start;gap:15px;width:100%;min-height:130px;padding:20px 18px;background:linear-gradient(145deg,rgba(24,23,31,.98),rgba(14,14,19,.98));border:1px solid #302b38;border-radius:15px;text-align:left;color:var(--text);cursor:pointer;transition:border-color .18s,transform .18s,background .18s;box-shadow:0 9px 24px #0003}.tile:after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#8d5bb0aa,transparent);opacity:0;transition:opacity .18s}.tile:hover,.tile:focus-visible{border-color:#76548f;background:linear-gradient(145deg,#1d1924,#111117);outline:none}.tile:hover:after,.tile:focus-visible:after{opacity:1}.tile:active{transform:scale(.99)}.ico{width:43px;height:43px;flex:0 0 43px;border-radius:12px;border:1px solid #5d456e;color:#d4b8eb;display:grid;place-items:center;background:linear-gradient(145deg,#21182a,#14121a)}.ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.tile-copy{min-width:0;padding-top:2px}.tile b{display:block;font-size:15px;font-weight:650;letter-spacing:-.15px;margin:0 0 7px}.tile span{display:block;font-size:12px;color:var(--muted);line-height:1.5}.tile-arrow{margin-left:auto;color:#80758c;font-size:17px;align-self:center;padding-left:4px}.version-note{display:flex;align-items:flex-start;gap:9px;color:#898391;font-size:10px;line-height:1.5;margin:17px 1px 0}.version-note:before{content:"i";display:grid;place-items:center;flex:0 0 15px;height:15px;border:1px solid #635070;border-radius:50%;font-size:9px;color:#b99bd0}.section{display:none}.section.active{display:block}.back{border:0;background:none;color:var(--purple-soft);padding:2px 0 17px;font-size:12px;cursor:pointer}.section h2{font-size:25px;letter-spacing:-.5px;margin:0 0 6px;font-weight:650}.sub{font-size:12px;color:var(--muted);margin:0 0 20px;line-height:1.55;max-width:650px}.card{background:linear-gradient(145deg,#14131a,#101015);border:1px solid #302b38;border-radius:15px;padding:18px;margin:13px 0;box-shadow:0 8px 22px #0002}.card h3{font-size:14px;font-weight:650;letter-spacing:.1px;margin:0 0 12px}label{display:block;font-size:11px;font-weight:550;color:#d1cbd8;margin:13px 0 6px}input,textarea,select{width:100%;border:1px solid #393441;border-radius:9px;background:#0a0a0f;color:var(--text);padding:12px;font:inherit;font-size:13px;outline:none}textarea{min-height:90px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:#9165b0;box-shadow:0 0 0 2px #a879d21c}.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}.btn{border:1px solid #8b65a6;background:linear-gradient(135deg,#70468c,#4b315e);color:white;padding:12px 15px;border-radius:9px;font-weight:650;font-size:12px;margin-top:15px;cursor:pointer;width:100%}.btn:active{transform:translateY(1px)}.btn.secondary{background:#17151d;border-color:#51465c;color:#e9e2ef}.note{color:#928b99;font-size:10px;line-height:1.55;margin-top:10px}.item{padding:13px 0;border-bottom:1px solid #2a2531;font-size:12px}.item:last-child{border:0}.item small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}.empty{color:var(--muted);font-size:12px;padding:12px 0}.auth-wrap{max-width:440px;margin:8vh auto 0}.auth-title{font-size:24px;margin:0 0 8px}.auth-sub{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 20px}.top-actions{max-width:980px;margin:0 auto;display:flex;justify-content:flex-end;padding:8px 18px 0}.logout{background:#17151d;border:1px solid #51465c;color:#e9e2ef;border-radius:8px;padding:8px 12px;font-size:11px}footer{position:fixed;bottom:0;left:0;right:0;background:rgba(8,8,12,.95);backdrop-filter:blur(16px);border-top:1px solid #29232f;padding:11px 15px calc(11px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:10}footer span{font-size:9px;color:#77717f;letter-spacing:1.4px}
-@media(max-width:520px){header{padding:9px 13px}.brand{gap:11px;min-height:60px}.logo-img{width:61px;height:61px}.brand-divider{height:32px}.workshop{font-size:11px;letter-spacing:1px}.workshop small{font-size:10px}main{padding:24px 15px 88px}.home-top{display:block;margin:7px 0 21px}.home-intro{text-align:left;margin-top:9px;max-width:330px}.grid{gap:10px}.tile{display:block;min-height:154px;padding:15px 13px;border-radius:13px}.ico{width:38px;height:38px;margin-bottom:12px}.tile b{font-size:13px;line-height:1.3}.tile span{font-size:10px;line-height:1.45}.tile-arrow{display:none}.card{padding:15px}.row{gap:8px}}
-@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tile{min-height:145px;padding:23px}.tile b{font-size:16px}.tile span{font-size:13px}}
-
-.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}
-.calendar-head strong{font-size:14px;font-weight:700;text-transform:capitalize}
-.month-nav{width:38px;height:36px;border:1px solid #51465c;border-radius:9px;background:#17151d;color:#e9e2ef;font-size:25px;line-height:1;cursor:pointer}
-.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.calendar-weekdays{margin-bottom:7px}
-.calendar-weekdays span{text-align:center;color:var(--muted);font-size:10px;font-weight:650;padding:5px 0}
-.calendar-day{position:relative;min-height:43px;border:1px solid #302b38;border-radius:9px;background:#0d0c12;color:var(--text);font:inherit;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.calendar-day.muted{opacity:.28}
-.calendar-day.today{border-color:#9b73b8}
-.calendar-day.selected{background:linear-gradient(145deg,#70468c,#4b315e);border-color:#b58bd4}
-.calendar-day.has-work:after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:#c99bea}
-.calendar-day.selected.has-work:after{background:#fff}
-.calendar-legend{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;margin-top:14px}
-.calendar-dot{width:6px;height:6px;border-radius:50%;background:#c99bea;display:inline-block}
-.calendar-selection{font-size:11px;color:#d8c8e5;margin-top:12px;min-height:16px}
-@media(max-width:520px){.calendar-weekdays,.calendar-grid{gap:5px}.calendar-day{min-height:40px;border-radius:8px}}
-
-.visit-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.visit-action{border:1px solid #59476a;border-radius:9px;background:#191520;color:#e9dff1;padding:8px 11px;font:inherit;font-size:11px;font-weight:650;cursor:pointer}
-.visit-action.cancel{border-color:#80623f;color:#f0c995}
-.visit-action.delete{border-color:#743f4a;color:#efb1ba}
-.visit-action:disabled{opacity:.5;cursor:wait}
-.visit-actions{display:flex!important;gap:8px;flex-wrap:wrap;margin-top:14px}
-.visit-action{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 13px;font-size:12px}
-.visit-action.cancel{background:#2a211b;border-color:#9a744b;color:#f4d1a5}
-.visit-action.delete{background:#28191e;border-color:#8d4b59;color:#ffc2ca}
-
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Warsztat MJ Motor Service</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#E07A47" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --bg: #141413;
+      --card: #1f1f1d;
+      --input: #171715;
+      --border: #333330;
+      --text: #f3f2ed;
+      --muted: #9b9990;
+      --accent: #e07a47;
+      --accent-hover: #c96636;
+      --danger: #d9534f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Georgia, "Times New Roman", serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    .container { max-width: 540px; margin: 0 auto; padding: 14px; }
+    header { display: flex; align-items: center; gap: 10px; padding: 10px 0 14px; }
+    header h1 { font-size: 1.3rem; font-weight: bold; }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .tab-btn {
+      flex: 1; background: none; border: none; color: var(--muted); padding: 10px 6px;
+      font-size: 0.95rem; cursor: pointer; border-bottom: 2px solid transparent; transition: 0.2s;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: bold; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .card h2 { font-size: 1.1rem; margin-bottom: 12px; }
+    label { display: block; color: var(--muted); font-size: 0.9rem; margin: 10px 0 4px; }
+    input, textarea, select {
+      width: 100%; background: var(--input); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; outline: none; font-family: system-ui, -apple-system, sans-serif;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { min-height: 80px; resize: vertical; }
+    .btn {
+      width: 100%; background: var(--accent); color: #141413; border: none; padding: 12px;
+      border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .btn-danger {
+      background: transparent; border: 1px solid var(--danger); color: var(--danger);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > * { flex: 1; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-day-name { color: var(--muted); font-size: 0.8rem; padding-bottom: 6px; }
+    .cal-cell {
+      padding: 8px 0; border-radius: 8px; cursor: pointer; font-size: 0.9rem; position: relative;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .cal-cell:hover { background: #2c2c29; }
+    .cal-cell.today { border: 1px solid var(--accent); color: var(--accent); font-weight: bold; }
+    .cal-cell.selected { background: var(--accent); color: #141413; font-weight: bold; }
+    .cal-dot {
+      width: 5px; height: 5px; background: var(--accent); border-radius: 50%;
+      margin: 2px auto 0;
+    }
+    .cal-cell.selected .cal-dot { background: #141413; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;
+      background: #2c2c29; border: 1px solid var(--border); color: var(--accent); margin-right: 4px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .visit-item, .inv-item {
+      border-top: 1px solid var(--border); padding: 12px 0;
+    }
+    .visit-item:first-child, .inv-item:first-child { border-top: none; padding-top: 4px; }
+    .item-row { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+    .item-row input[type="text"] { flex: 2; }
+    .item-row select { flex: 1.2; }
+    .item-row input[type="number"] { flex: 1; }
+    .invoice-paper {
+      background: #ffffff; color: #111111; padding: 22px; border-radius: 8px; margin-top: 14px;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .invoice-paper h3 { text-align: center; font-size: 1.45rem; letter-spacing: 1px; margin-bottom: 6px; }
+    .invoice-paper .inv-meta { text-align: center; font-size: 0.9rem; color: #333; margin-bottom: 16px; }
+    .invoice-paper table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    .invoice-paper th, .invoice-paper td { border: 1px solid #999; padding: 8px; text-align: left; }
+    .invoice-paper th { background: #f2f2f2; }
+    .invoice-total { text-align: right; font-size: 1.2rem; font-weight: bold; border-top: 2px solid #111; padding-top: 10px; margin-top: 10px; }
+    .stamp-box { border: 1px dashed #999; height: 70px; margin-top: 6px; }
+    .notify-banner {
+      background: #25221e; border: 1px solid var(--accent); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.85rem; font-family: system-ui, -apple-system, sans-serif;
+    }
+    .ai-result {
+      margin-top: 12px; padding: 12px; background: var(--input); border: 1px solid var(--border);
+      border-radius: 8px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; font-size: 0.92rem;
+    }
+    .ai-result h3, .ai-result h4 { color: var(--accent); margin: 10px 0 4px; }
+    .ai-result ul { margin-left: 18px; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0; }
+      header, .tabs, .top-bar, #login-view, #tab-ai, #tab-cal, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      #tab-inv { display: block !important; }
+      .invoice-paper { border: none; margin: 0; padding: 10px; }
+    }
+  </style>
 </head>
 <body>
-<header><div class="brand"><img class="logo-img" src="duno-logo.jpeg" alt="DUNO Intelligent System"><div class="brand-divider"></div><div class="brand-meta"><div class="workshop">MJ MOTOR SERVICES<small>System obsługi warsztatu</small></div></div></div></header>
-<div id="authScreen" class="auth-wrap"><div class="card"><div class="eyebrow">MJ MOTOR SERVICES</div><h1 class="auth-title">Logowanie do DUNO</h1><p class="auth-sub">Zaloguj się na konto warsztatu, aby otworzyć kalendarz klientów.</p><label>Adres e-mail</label><input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com"><label>Hasło</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Hasło"><button class="btn" id="loginButton" onclick="login()">Zaloguj</button><div id="loginMessage" class="note" role="status"></div></div></div>
-<div id="appScreen" style="display:none">
-<div class="top-actions"><button class="logout" onclick="logout()">Wyloguj</button></div>
-<main>
-<div id="home"><div class="home-top"><div><div class="eyebrow">MJ MOTOR SERVICES</div><h1>Panel główny</h1></div><p class="home-intro">Zarządzanie pracą warsztatu w jednym miejscu.</p></div><div class="section-label">Moduły systemu</div><div class="grid">
-<button class="tile" onclick="show('diag')"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></div><div class="tile-copy"><b>Diagnostyka</b><span>Kody usterek, objawy i uporządkowana analiza problemu.</span></div><span class="tile-arrow">›</span></button>
-<button class="tile" onclick="show('cost')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5 15.8 7.7l2.5 2.5L6.5 22H4z"/><path d="m13.8 5.7 2-2a2 2 0 0 1 2.8 0l1.7 1.7a2 2 0 0 1 0 2.8l-2 2"/><path d="m3 21 3-1"/></svg></div><div class="tile-copy"><b>Kosztorys napraw</b><span>Wycena części, robocizny i wariantów napraw w UK.</span></div><span class="tile-arrow">›</span></button>
-<button class="tile" onclick="show('calendar')"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16.5h3M14 13h2.5"/></svg></div><div class="tile-copy"><b>Kalendarz i klienci</b><span>Terminy, dane klientów i historia obsługiwanych pojazdów.</span></div><span class="tile-arrow">›</span></button>
-<button class="tile" onclick="show('receipts')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V21l-2-1.3L15 21l-2-1.3L11 21l-2-1.3L7 21l-1-1z"/><path d="M14.5 3.5v5h4.5M9 12h6M9 15.5h6"/><path d="M9.2 8.5h2.4"/></svg></div><div class="tile-copy"><b>Rachunki i dokumenty</b><span>Tworzenie rachunków dla klientów.</span></div><span class="tile-arrow">›</span></button>
-</div><p class="version-note">Wersja 0.3. Zapisywanie danych jest włączone wyłącznie dla kalendarza klientów.</p></div>
-<section id="diag" class="section"><button class="back" onclick="home()">← Strona główna</button><h2>Diagnostyka</h2><p class="sub">Wprowadź dane samochodu, kod błędu lub opis objawów. Dane z tego modułu nie są zapisywane.</p><div class="card"><h3>Dane pojazdu</h3><div class="row"><div><label>Marka</label><input id="dmake" placeholder="np. BMW"></div><div><label>Model</label><input id="dmodel" placeholder="np. 320d"></div></div><div class="row"><div><label>Rok</label><input id="dyear" placeholder="np. 2014"></div><div><label>Silnik</label><input id="dengine" placeholder="np. 2.0 diesel"></div></div><label>Kod błędu</label><input id="dcodes" placeholder="np. P0401, P2002"><label>Opis objawów / wyniki sprawdzeń</label><textarea id="dsymptoms" placeholder="Opisz objawy, wykonane testy i wyniki..."></textarea><div class="note">Ten moduł nie zapisuje zgłoszeń ani historii.</div></div></section>
-<section id="cost" class="section"><button class="back" onclick="home()">← Strona główna</button><h2>Kosztorys napraw</h2><p class="sub">Przygotowanie wyceny dla rynku UK. Ceny wymagają sprawdzenia aktualnych źródeł.</p><div class="card"><label>Marka i model</label><input id="cmake" placeholder="np. BMW 320d"><div class="row"><div><label>Rok</label><input id="cyear" placeholder="Rok"></div><div><label>Silnik</label><input id="cengine" placeholder="Silnik"></div></div><label>Zakres naprawy</label><textarea id="cwork" placeholder="Co należy naprawić?"></textarea><div class="note">Ten moduł nie zapisuje kosztorysów ani historii.</div></div></section>
-<section id="calendar" class="section"><button class="back" onclick="home()">← Strona główna</button><h2>Kalendarz i klienci</h2><p class="sub">Wspólny kalendarz warsztatu. Wpisy są widoczne dla obu uprawnionych kont.</p><div class="card"><h3>Nowa wizyta / klient</h3><label>Data</label><input id="vdate" type="date"><label>Godzina</label><input id="vtime" type="time"><label>Imię i nazwisko klienta</label><input id="vname" placeholder="Dane klienta"><label>Telefon klienta</label><input id="vphone" type="tel" placeholder="Numer telefonu"><div class="row"><div><label>Marka</label><input id="vmake" placeholder="Marka"></div><div><label>Model</label><input id="vmodel" placeholder="Model"></div></div><label>Rejestracja</label><input id="vreg" placeholder="Numer rejestracyjny"><label>Opis prac</label><textarea id="vwork" placeholder="Zakres prac / uwagi"></textarea><div class="row"><div><label>Kwota (£)</label><input id="vamount" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label>Status wizyty</label><select id="vstatus"><option>Zaplanowane</option><option>W trakcie</option><option>Zakończone</option><option>Anulowane</option></select></div></div><label>Status płatności</label><select id="vpayment"><option>Nieopłacone</option><option>Opłacone</option></select><label>Notatki</label><textarea id="vnotes" placeholder="Dodatkowe informacje"></textarea><button class="btn" id="saveVisitButton" onclick="saveVisit()">Zapisz wizytę</button><div id="calendarMessage" class="note" role="status"></div></div><div class="card calendar-card">
-<h3>Kalendarz pracy</h3>
-<div class="calendar-head"><button class="month-nav" type="button" onclick="changeMonth(-1)" aria-label="Poprzedni miesiąc">‹</button><strong id="calendarMonth">—</strong><button class="month-nav" type="button" onclick="changeMonth(1)" aria-label="Następny miesiąc">›</button></div>
-<div class="calendar-weekdays"><span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>So</span><span>Nd</span></div>
-<div id="calendarGrid" class="calendar-grid"></div>
-<div class="calendar-legend"><span class="calendar-dot"></span> Dzień z zaplanowaną pracą</div>
-<div class="calendar-selection" id="calendarSelection">Wybierz dzień, aby zobaczyć zaplanowane wizyty.</div>
-</div>
-<div class="card"><h3 id="visitListTitle">Lista wizyt</h3><div id="visitlist" class="empty">Ładowanie kalendarza...</div><button class="btn secondary" onclick="clearCalendarSelection()">Pokaż wszystkie wizyty</button><button class="btn secondary" onclick="loadVisits()">Odśwież kalendarz</button></div></section>
-<section id="receipts" class="section"><button class="back" onclick="home()">← Strona główna</button><h2>Rachunki i dokumenty</h2><p class="sub">Prosty rachunek po angielsku dla MJ MOTOR SERVICES. Bez pozycji VAT.</p><div class="card"><h3>Nowy rachunek</h3><label>Date</label><input id="rdate" type="date"><div class="row"><div><label>Vehicle make & model</label><input id="rvehicle" placeholder="Vehicle"></div><div><label>Vehicle registration</label><input id="rreg" placeholder="Registration"></div></div><label>Description of work</label><textarea id="rwork" placeholder="Description of work"></textarea><label>Parts supplied by</label><select id="rparts"><option>Workshop</option><option>Customer</option><option>No parts used</option></select><label>Total amount (£)</label><input id="ramount" type="number" min="0" step="0.01" placeholder="0.00"><div class="row"><div><label>Payment status</label><select id="rstatus"><option>Paid</option><option>Unpaid</option></select></div><div><label>Payment method</label><select id="rmethod"><option>Cash</option><option>Bank transfer</option><option>Card</option><option>Other</option></select></div></div><button class="btn" type="button" onclick="generateReceipt()">Generate receipt / Print</button>
-<div id="receiptMessage" class="note" role="status">Po wygenerowaniu otworzy się osobna, gotowa do druku strona rachunku. Dokument nie będzie zapisywany w systemie.</div>
-<div class="note">Rachunki nie są zapisywane w systemie.</div></div></section>
-</main></div>
-<footer><span>DUNO / MJ MOTOR SERVICES / 0.7</span></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.getElementById('loginMessage').textContent='Nie udało się załadować biblioteki połączenia. Odśwież stronę.'"></script>
-<script>
-const SUPABASE_URL = 'https://ypdrhdwfphccwgrspqxg.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_HIGlJ_2B6zKJM4nX26yHpQ_l1e6OMcY';
-const ALLOWED_EMAILS = ['dunal242@gmail.com','jaro270370@wp.pl'];
-let db = null;
-let currentUser = null;
-let allVisits = [];
-let calendarMonth = new Date();
-let selectedCalendarDate = null;
-const $ = id => document.getElementById(id);
-function message(id,text){ const el=$(id); if(el) el.textContent=text||''; }
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function val(id){return $(id).value.trim();}
-function showLogin(text=''){
-  $('authScreen').style.display='block'; $('appScreen').style.display='none';
-  if(text) message('loginMessage',text);
-}
-function showApp(){
-  $('authScreen').style.display='none'; $('appScreen').style.display='block';
-  loadVisits();
-}
-async function init(){
-  try {
-    if(!window.supabase || !window.supabase.createClient){showLogin('Nie udało się załadować połączenia Supabase. Odśwież stronę.');return;}
-    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
-      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
-    });
-    const {data,error}=await db.auth.getSession();
-    if(error){showLogin('Błąd sprawdzania sesji: '+error.message);return;}
-    if(data.session){
-      const email=(data.session.user.email||'').toLowerCase();
-      if(!ALLOWED_EMAILS.includes(email)){await db.auth.signOut();showLogin('To konto nie ma dostępu do DUNO.');return;}
-      currentUser=data.session.user; showApp();
-    } else showLogin();
-    db.auth.onAuthStateChange(async (_event,session)=>{
-      if(session){
-        const email=(session.user.email||'').toLowerCase();
-        if(!ALLOWED_EMAILS.includes(email)){await db.auth.signOut();showLogin('To konto nie ma dostępu do DUNO.');return;}
-        currentUser=session.user; showApp();
-      } else {currentUser=null;showLogin();}
-    });
-  } catch(e){showLogin('Nie udało się uruchomić aplikacji: '+(e.message||e));}
-}
-async function login(){
-  if(!db){message('loginMessage','Połączenie Supabase nie jest jeszcze dostępne. Odśwież stronę.');return;}
-  const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;
-  if(!email||!password){message('loginMessage','Wpisz adres e-mail i hasło.');return;}
-  if(!ALLOWED_EMAILS.includes(email)){message('loginMessage','To konto nie ma dostępu do DUNO.');return;}
-  const b=$('loginButton');b.disabled=true;b.textContent='Logowanie...';message('loginMessage','');
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  b.disabled=false;b.textContent='Zaloguj';
-  if(error){message('loginMessage','Nie udało się zalogować: '+error.message);return;}
-  currentUser=data.user;showApp();
-}
-async function logout(){if(db) await db.auth.signOut();}
-function show(id){$('home').style.display='none';document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');if(id==='calendar')loadVisits();}
-function home(){$('home').style.display='block';document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));}
-async function saveVisit(){
-  if(!db||!currentUser){message('calendarMessage','Zaloguj się ponownie.');return;}
-  if(!val('vname')||!val('vdate')){message('calendarMessage','Wpisz klienta i datę.');return;}
-  const payload={appointment_date:val('vdate'),appointment_time:val('vtime')||null,customer_name:val('vname'),customer_phone:val('vphone')||null,vehicle_make:val('vmake')||null,vehicle_model:val('vmodel')||null,vehicle_registration:val('vreg')||null,work_description:val('vwork')||null,amount:val('vamount')?Number(val('vamount')):null,status:val('vstatus'),payment_status:val('vpayment'),notes:val('vnotes')||null};
-  const b=$('saveVisitButton');b.disabled=true;b.textContent='Zapisywanie...';
-  const {error}=await db.from('calendar_clients').insert(payload);
-  b.disabled=false;b.textContent='Zapisz wizytę';
-  if(error){message('calendarMessage','Nie udało się zapisać wizyty: '+error.message);return;}
-  ['vdate','vtime','vname','vphone','vmake','vmodel','vreg','vwork','vamount','vnotes'].forEach(id=>$(id).value='');$('vstatus').value='Zaplanowane';$('vpayment').value='Nieopłacone';
-  message('calendarMessage','Wizyta została zapisana we wspólnym kalendarzu.');await loadVisits();
-}
-function dateKey(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
-function changeMonth(delta){calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+delta,1);selectedCalendarDate=null;renderCalendar();renderVisitList();}
-function clearCalendarSelection(){selectedCalendarDate=null;renderCalendar();renderVisitList();}
-function selectCalendarDate(key){selectedCalendarDate=selectedCalendarDate===key?null:key;renderCalendar();renderVisitList();}
-function renderCalendar(){
- const grid=$('calendarGrid'),title=$('calendarMonth');if(!grid||!title)return;
- const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),offset=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=new Date();
- title.textContent=new Intl.DateTimeFormat('pl-PL',{month:'long',year:'numeric'}).format(calendarMonth);
- const workDays=new Set(allVisits.filter(v=>v.appointment_date&&v.status!=='Anulowane').map(v=>String(v.appointment_date).slice(0,10)));
- let html='',total=Math.ceil((offset+days)/7)*7;
- for(let i=0;i<total;i++){
-  const n=i-offset+1,date=new Date(y,m,n),key=dateKey(date.getFullYear(),date.getMonth(),date.getDate()),inside=n>=1&&n<=days;
-  const todayClass=inside&&key===dateKey(today.getFullYear(),today.getMonth(),today.getDate())?' today':'';
-  const workClass=inside&&workDays.has(key)?' has-work':'',selected=selectedCalendarDate===key?' selected':'';
-  html+=`<button type="button" class="calendar-day${inside?'':' muted'}${todayClass}${workClass}${selected}" ${inside?`onclick="selectCalendarDate('${key}')"`:'disabled'}>${date.getDate()}</button>`;
- }
- grid.innerHTML=html;
- $('calendarSelection').textContent=selectedCalendarDate?`Wybrany dzień: ${new Intl.DateTimeFormat('pl-PL',{day:'numeric',month:'long',year:'numeric'}).format(new Date(selectedCalendarDate+'T12:00:00'))}`:'Wybierz dzień, aby zobaczyć zaplanowane wizyty.';
-}
-function renderVisitList(){
- const el=$('visitlist');if(!el)return;
- const rows=selectedCalendarDate?allVisits.filter(x=>String(x.appointment_date).slice(0,10)===selectedCalendarDate):allVisits;
- $('visitListTitle').textContent=selectedCalendarDate?'Wizyty wybranego dnia':'Lista wizyt';
- if(!rows.length){el.innerHTML=`<div class="empty">${selectedCalendarDate?'Brak wizyt w wybranym dniu.':'Brak zaplanowanych wizyt.'}</div>`;return;}
- el.innerHTML=rows.map(x=>`<div class="item"><b>${safe(x.appointment_date)} ${safe(x.appointment_time||'')} — ${safe(x.customer_name)}</b><small>${safe([x.vehicle_make,x.vehicle_model].filter(Boolean).join(' '))} • ${safe(x.vehicle_registration||'Brak rejestracji')} • ${x.amount==null?'':('£'+safe(x.amount))} • ${safe(x.status)} • ${safe(x.payment_status)}<br>${safe(x.customer_phone||'')}<br>${safe(x.work_description||'')}<br>${safe(x.notes||'')}</small><div class="visit-actions">${x.status!=='Anulowane'?`<button type="button" class="visit-action cancel" onclick="cancelVisit('${String(x.id).replace(/'/g, '')}')">Anuluj wizytę</button>`:`<span class="visit-action" aria-label="Wizyta anulowana">Wizyta anulowana</span>`}<button type="button" class="visit-action delete" onclick="deleteVisit('${String(x.id).replace(/'/g, '')}')">Usuń na stałe</button></div></div>`).join('');
-}
-async function cancelVisit(id){
- const visit=allVisits.find(v=>String(v.id)===String(id));
- if(!visit||!db||!currentUser)return;
- if(!confirm(`Anulować wizytę klienta ${visit.customer_name} z dnia ${visit.appointment_date}? Wpis pozostanie w historii.`))return;
- const {error}=await db.from('calendar_clients').update({status:'Anulowane'}).eq('id',id);
- if(error){message('calendarMessage','Nie udało się anulować wizyty: '+error.message);return;}
- message('calendarMessage','Wizyta została anulowana. Pozostaje w historii.');
- await loadVisits();
-}
-async function deleteVisit(id){
- const visit=allVisits.find(v=>String(v.id)===String(id));
- if(!visit||!db||!currentUser)return;
- if(!confirm(`Usunąć na stałe wizytę klienta ${visit.customer_name} z dnia ${visit.appointment_date}? Tej operacji nie można cofnąć.`))return;
- const {error}=await db.from('calendar_clients').delete().eq('id',id);
- if(error){message('calendarMessage','Nie udało się usunąć wizyty: '+error.message);return;}
- message('calendarMessage','Wizyta została usunięta.');
- await loadVisits();
-}
-async function loadVisits(){
- const el=$('visitlist');if(!el)return;if(!db||!currentUser){el.textContent='Zaloguj się, aby zobaczyć kalendarz.';return;}
- el.textContent='Ładowanie kalendarza...';
- const {data,error}=await db.from('calendar_clients').select('id,appointment_date,appointment_time,customer_name,customer_phone,vehicle_make,vehicle_model,vehicle_registration,work_description,status,payment_status,amount,notes').order('appointment_date',{ascending:true}).order('appointment_time',{ascending:true});
- if(error){el.textContent='Nie udało się pobrać wizyt: '+error.message;return;}
- allVisits=data||[];renderCalendar();renderVisitList();
-}
+  <div class="container">
+    <header>
+      <span style="font-size:1.3rem;">🔧</span>
+      <h1>Warsztat MJ Motor Service</h1>
+    </header>
 
-function generateReceipt(){
- const fields = {
-  date: val('rdate'),
-  vehicle: val('rvehicle'),
-  registration: val('rreg'),
-  work: val('rwork'),
-  parts: val('rparts'),
-  amount: val('ramount'),
-  status: val('rstatus'),
-  method: val('rmethod')
- };
- if(!fields.date || !fields.work || !fields.amount){
-  message('receiptMessage','Complete the date, work description and total amount.');
-  return;
- }
- const amount = Number(fields.amount);
- if(!Number.isFinite(amount) || amount < 0){
-  message('receiptMessage','Wpisz prawidłową kwotę.');
-  return;
- }
- const dateText = new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'long',year:'numeric'}).format(new Date(fields.date+'T12:00:00'));
- const esc = safe;
- const printWindow = window.open('', '_blank');
- if(!printWindow){
-  message('receiptMessage','Przeglądarka zablokowała nowe okno. Zezwól na wyskakujące okna dla tej strony i spróbuj ponownie.');
-  return;
- }
- const documentHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MJ MOTOR SERVICES Receipt</title>
- <style>
- *{box-sizing:border-box}body{margin:0;background:#f1f1f1;color:#171717;font:15px Arial,sans-serif}
- .sheet{max-width:800px;min-height:100vh;margin:24px auto;padding:54px 58px;background:#fff}
- .top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid #292333;padding-bottom:22px}
- h1{font-size:28px;letter-spacing:2px;margin:0 0 8px}.seller{font-size:14px;color:#555;line-height:1.6}
- .meta{text-align:right;line-height:1.7}.meta strong{display:block;font-size:18px}
- h2{font-size:17px;margin:32px 0 10px;text-transform:uppercase;letter-spacing:1px}
- .details{line-height:1.8}.work{margin-top:30px;padding:18px;border:1px solid #ddd;min-height:110px;white-space:pre-wrap;line-height:1.6}
- .total{margin:28px 0 0 auto;width:260px;border-top:2px solid #292333;padding-top:14px;text-align:right}
- .total span{display:block;color:#555;font-size:13px}.total strong{font-size:28px}
- .bottom{margin-top:54px;padding-top:16px;border-top:1px solid #ddd;color:#666;font-size:12px;line-height:1.6}
- .print{display:block;margin:22px auto;padding:13px 22px;background:#56376b;color:white;border:0;border-radius:8px;font-size:15px}
- @media print{body{background:#fff}.sheet{margin:0;max-width:none;min-height:0;padding:18mm 16mm}.print{display:none}}
- @media(max-width:600px){.sheet{margin:0;padding:28px 22px}.top{flex-direction:column}.meta{text-align:left}}
- </style></head><body><main class="sheet">
- <div class="top"><div><h1>MJ MOTOR SERVICES</h1><div class="seller">Vehicle repair and maintenance</div></div>
- <div class="meta"><strong>RECEIPT</strong>Date: ${esc(dateText)}</div></div>
- <h2>Vehicle</h2><div class="details">${esc(fields.vehicle || '—')}<br>Registration: ${esc(fields.registration || '—')}</div>
- <h2>Description of work</h2><div class="work">${esc(fields.work)}</div>
- <div class="details" style="margin-top:18px;line-height:1.8">Parts supplied by: ${esc(fields.parts)}<br>Payment status: ${esc(fields.status)}<br>Payment method: ${esc(fields.method)}</div>
- <div class="total"><span>TOTAL AMOUNT</span><strong>£${amount.toFixed(2)}</strong></div>
- <div class="bottom">Thank you for your business.<br>MJ MOTOR SERVICES</div>
- </main><button class="print" onclick="window.print()">Print / Save as PDF</button></body></html>`;
- printWindow.document.open();
- printWindow.document.write(documentHtml);
- printWindow.document.close();
- message('receiptMessage','Rachunek został wygenerowany w nowej karcie. Wybierz Print / Save as PDF.');
-}
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="ai" onclick="switchTab('ai')">Diagnostyka AI</button>
+      <button class="tab-btn" data-tab="cal" onclick="switchTab('cal')">Kalendarz i klienci</button>
+      <button class="tab-btn" data-tab="inv" onclick="switchTab('inv')">Faktury</button>
+    </div>
 
-init();
-</script>
-</body></html>
+    <!-- Login View -->
+    <div id="login-view" class="card">
+      <h2>🔒 Logowanie — Warsztat MJ Motor Service</h2>
+      <label for="login-email">E-mail</label>
+      <input type="email" id="login-email" value="jaro270370@wp.pl" />
+      <label for="login-pass">Hasło</label>
+      <input type="password" id="login-pass" placeholder="Wpisz hasło..." />
+      <div id="login-error" style="color: var(--danger); font-size: 0.85rem; margin-top: 8px;" class="hidden">Nieprawidłowe hasło.</div>
+      <button class="btn" onclick="doLogin()">Zaloguj</button>
+    </div>
+
+    <!-- Main App -->
+    <div id="app-view" class="hidden">
+      <div class="top-bar">
+        <span id="sync-status" style="font-size:0.8rem; color:var(--muted); font-family:system-ui,sans-serif;">Chmura: łączenie...</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" onclick="testNotification()">🔔 Test push</button>
+          <button class="btn-secondary" onclick="doLogout()">Wyloguj</button>
+        </div>
+      </div>
+
+      <div id="notify-banner" class="notify-banner hidden">
+        <span>Włącz powiadomienia push o nowych wizytach oraz podsumowania (08:30 i 20:00).</span>
+        <button class="btn-secondary" style="border-color: var(--accent); color: var(--accent);" onclick="enablePushNotifications()">Zezwól</button>
+      </div>
+
+      <!-- TAB 1: DIAGNOSTYKA AI -->
+      <section id="tab-ai">
+        <div class="card">
+          <h2>Diagnostyka AI (ceny UK)</h2>
+          <label for="ai-vehicle">Marka i model pojazdu</label>
+          <input type="text" id="ai-vehicle" placeholder="np. BMW 320d E90 / Ford Focus 1.6 TDCi" />
+
+          <label for="ai-code">Kod błędu OBD-II</label>
+          <input type="text" id="ai-code" placeholder="np. P0401, P0300, P0171" />
+
+          <label for="ai-symptoms">Opis objawów (opcjonalnie)</label>
+          <textarea id="ai-symptoms" placeholder="np. spadek mocy, dymi na czarno, nierówna praca na zimnym..."></textarea>
+
+          <button class="btn" id="ai-btn" onclick="runDiagnosis()">Diagnozuj usterkę</button>
+          <div id="ai-output" class="ai-result hidden"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KALENDARZ I KLIENCI -->
+      <section id="tab-cal" class="hidden">
+        <div class="card">
+          <h2>Nowa wizyta</h2>
+          <label for="v-client">Klient (imię i nazwisko)</label>
+          <input type="text" id="v-client" />
+
+          <label for="v-phone">Telefon</label>
+          <input type="tel" id="v-phone" placeholder="np. +44 7700 900123" />
+
+          <label for="v-datetime">Data i godzina</label>
+          <input type="datetime-local" id="v-datetime" />
+
+          <div class="row">
+            <div>
+              <label for="v-bay">Stanowisko</label>
+              <select id="v-bay">
+                <option value="1">Stanowisko 1</option>
+                <option value="2">Stanowisko 2</option>
+              </select>
+            </div>
+            <div>
+              <label for="v-worker">Rezerwuje pracownik</label>
+              <select id="v-worker">
+                <option value="Jarek">Jarek</option>
+                <option value="Paweł">Paweł</option>
+                <option value="Patryk">Patryk</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="v-vehicle">Pojazd</label>
+          <input type="text" id="v-vehicle" placeholder="np. Ford Focus, rej. AB12 CDE" />
+
+          <label for="v-note">Notatka (co naprawiamy)</label>
+          <textarea id="v-note"></textarea>
+
+          <div id="cal-warning" style="color: #f0ad4e; font-size: 0.85rem; margin-top: 8px;" class="hidden"></div>
+          <button class="btn" id="save-visit-btn" onclick="saveVisit()">Zapisz wizytę</button>
+        </div>
+
+        <div class="card">
+          <div class="cal-header">
+            <button class="btn-secondary" onclick="changeMonth(-1)">‹</button>
+            <h2 id="cal-month-title" style="margin:0;">Grudzień 2026</h2>
+            <button class="btn-secondary" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="cal-grid" id="cal-days-header">
+            <div class="cal-day-name">Pon</div><div class="cal-day-name">Wt</div><div class="cal-day-name">Śr</div>
+            <div class="cal-day-name">Czw</div><div class="cal-day-name">Pt</div><div class="cal-day-name">Sob</div><div class="cal-day-name">Nd</div>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+            <h2 style="margin:0;">Nadchodzące wizyty</h2>
+            <select id="filter-bay" style="max-width: 150px;" onchange="renderVisits()">
+              <option value="all">Wszystkie stan.</option>
+              <option value="1">Stanowisko 1</option>
+              <option value="2">Stanowisko 2</option>
+            </select>
+          </div>
+          <div id="visits-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FAKTURY -->
+      <section id="tab-inv" class="hidden">
+        <div class="card no-print">
+          <h2>Nowa faktura</h2>
+          <label for="i-client">Klient</label>
+          <input type="text" id="i-client" oninput="renderInvoicePreview()" />
+
+          <label for="i-phone">Telefon</label>
+          <input type="tel" id="i-phone" oninput="renderInvoicePreview()" />
+
+          <label for="i-vehicle">Pojazd (marka, model, nr rejestracyjny)</label>
+          <input type="text" id="i-vehicle" oninput="renderInvoicePreview()" />
+
+          <label>Pozycje</label>
+          <div id="inv-items-container"></div>
+          <button class="btn-secondary" style="margin-top:10px;" onclick="addInvItem()">+ Dodaj pozycję</button>
+
+          <button class="btn" onclick="saveInvoice()">Generuj i zapisz fakturę</button>
+          <button class="btn-secondary" style="margin-top:8px; width:100%;" onclick="clearInvoiceForm()">Wyczyść / nowa faktura</button>
+        </div>
+
+        <div class="invoice-paper" id="invoice-preview">
+          <h3>MJ MOTOR SERVICE</h3>
+          <div class="inv-meta">
+            <div>Date issued: <span id="prev-date"></span></div>
+            <div>43/44 Cumberland Trading Estate<br>LE11 5DF</div>
+          </div>
+          <div><strong>Customer:</strong> <span id="prev-client">—</span></div>
+          <div><strong>Vehicle:</strong> <span id="prev-vehicle">—</span></div>
+          <table>
+            <thead>
+              <tr>
+                <th>Description of work / parts</th>
+                <th>Parts supplied by</th>
+                <th style="text-align:right;">Price</th>
+              </tr>
+            </thead>
+            <tbody id="prev-tbody">
+              <tr><td>—</td><td>Workshop</td><td style="text-align:right;">£0.00</td></tr>
+            </tbody>
+          </table>
+          <div class="invoice-total">TOTAL DUE: £<span id="prev-total">0.00</span></div>
+          <div style="margin-top: 22px; font-size: 0.85rem; color: #444;">
+            Workshop stamp &amp; signature
+            <div class="stamp-box"></div>
+          </div>
+        </div>
+
+        <div class="card no-print" style="margin-top: 14px;">
+          <h2>Historia faktur</h2>
+          <div id="inv-history"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const PASS = 'jareczek555';
+    const MONTHS_PL = ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+    const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    let currentYear = 2026;
+    let currentMonth = 11;
+    let selectedDateStr = null;
+    let cloudVisits = [];
+    let currentPushEndpoint = null;
+
+    let invItems = [{ desc: '', by: 'Workshop', price: '' }];
+
+    function safeGet(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - base64String.length % 4) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+      return outputArray;
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
+    function checkAuth() {
+      const logged = safeGet('mj_logged_in', false);
+      document.getElementById('login-view').classList.toggle('hidden', logged);
+      document.getElementById('app-view').classList.toggle('hidden', !logged);
+      if (logged) {
+        initNotifBanner();
+        loadVisitsFromCloud();
+        renderInvItems();
+        renderInvoicePreview();
+        renderInvHistory();
+      }
+    }
+
+    function doLogin() {
+      const pass = document.getElementById('login-pass').value;
+      if (pass === PASS) {
+        safeSet('mj_logged_in', true);
+        document.getElementById('login-error').classList.add('hidden');
+        checkAuth();
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    }
+
+    function doLogout() {
+      safeSet('mj_logged_in', false);
+      checkAuth();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('tab-ai').classList.toggle('hidden', tab !== 'ai');
+      document.getElementById('tab-cal').classList.toggle('hidden', tab !== 'cal');
+      document.getElementById('tab-inv').classList.toggle('hidden', tab !== 'inv');
+      if (tab === 'cal') loadVisitsFromCloud();
+    }
+
+    // Push Notifications
+    function initNotifBanner() {
+      try {
+        if (!('Notification' in window)) return;
+        const allowed = safeGet('mj_notif_allowed', false);
+        if (Notification.permission === 'granted' || allowed) {
+          document.getElementById('notify-banner').classList.add('hidden');
+          syncPushSubscription();
+        } else if (Notification.permission === 'default') {
+          document.getElementById('notify-banner').classList.remove('hidden');
+        }
+      } catch {}
+    }
+
+    async function syncPushSubscription() {
+      try {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+        const reg = await navigator.serviceWorker.ready;
+        const cfgResp = await fetch('/api/config');
+        const cfg = await cfgResp.json();
+        if (!cfg.vapidPublicKey) return;
+
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(cfg.vapidPublicKey)
+          });
+        }
+        currentPushEndpoint = sub.endpoint;
+        const worker = document.getElementById('v-worker')?.value || 'Zespół';
+        await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subscription: sub.toJSON(), worker })
+        });
+      } catch {}
+    }
+
+    async function enablePushNotifications() {
+      try {
+        if (!('Notification' in window)) {
+          alert('Twoja przeglądarka nie obsługuje powiadomień.');
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          safeSet('mj_notif_allowed', true);
+          document.getElementById('notify-banner').classList.add('hidden');
+          await syncPushSubscription();
+          new Notification('MJ Motor Service', { body: 'Powiadomienia zostały zapisane w pamięci urządzenia!' });
+        }
+      } catch {}
+    }
+
+    function testNotification() {
+      try {
+        if (!('Notification' in window)) {
+          alert('Brak wsparcia Notification API w tej przeglądarce.');
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          syncPushSubscription();
+          new Notification('MJ Motor Service — Test', { body: 'Powiadomienia działają poprawnie.' });
+        } else {
+          enablePushNotifications();
+        }
+      } catch {}
+    }
+
+    // AI Diagnostics
+    async function runDiagnosis() {
+      const vehicle = document.getElementById('ai-vehicle').value.trim();
+      const code = document.getElementById('ai-code').value.trim();
+      const symptoms = document.getElementById('ai-symptoms').value.trim();
+      const out = document.getElementById('ai-output');
+      const btn = document.getElementById('ai-btn');
+
+      if (!code && !symptoms) {
+        alert('Wpisz kod błędu OBD-II lub opis objawów.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Analizuję...';
+      out.classList.remove('hidden');
+      out.innerHTML = 'Łączenie z Diagnostyką AI...';
+
+      try {
+        const res = await fetch('/api/diagnose', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ vehicle, code, symptoms })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          out.innerHTML = `<span style="color: var(--danger);">${data.error || 'Błąd serwera.'}</span>`;
+        } else {
+          out.innerHTML = data.result;
+        }
+      } catch (e) {
+        out.innerHTML = `<span style="color: var(--danger);">Błąd połączenia z /api/diagnose. Sprawdź GEMINI_API_KEY w Vercel.</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Diagnozuj usterkę';
+      }
+    }
+
+    // Cloud Calendar (Supabase via /api/visits)
+    async function loadVisitsFromCloud() {
+      const statusEl = document.getElementById('sync-status');
+      try {
+        const res = await fetch('/api/visits');
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.visits)) {
+          cloudVisits = data.visits;
+          safeSet('mj_visits_cache', cloudVisits);
+          statusEl.textContent = 'Chmura: zsynchronizowano';
+          statusEl.style.color = '#7ac97a';
+        } else {
+          cloudVisits = safeGet('mj_visits_cache', []);
+          statusEl.textContent = 'Chmura: tryb lokalny (brak bazy)';
+          statusEl.style.color = '#f0ad4e';
+        }
+      } catch {
+        cloudVisits = safeGet('mj_visits_cache', []);
+        statusEl.textContent = 'Chmura: offline / lokalnie';
+        statusEl.style.color = '#f0ad4e';
+      }
+      renderCalendar();
+      renderVisits();
+    }
+
+    function changeMonth(delta) {
+      currentMonth += delta;
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('cal-month-title').textContent = `${MONTHS_PL[currentMonth]} ${currentYear}`;
+      const grid = document.getElementById('cal-grid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(currentYear, currentMonth, 1);
+      let startWeekday = firstDay.getDay();
+      startWeekday = startWeekday === 0 ? 6 : startWeekday - 1;
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      for (let i = 0; i < startWeekday; i++) {
+        grid.innerHTML += '<div></div>';
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mStr = String(currentMonth + 1).padStart(2, '0');
+        const dStr = String(d).padStart(2, '0');
+        const fullDate = `${currentYear}-${mStr}-${dStr}`;
+        const hasVisit = cloudVisits.some(v => (v.datetime || '').startsWith(fullDate));
+        const cls = ['cal-cell'];
+        if (fullDate === todayStr) cls.push('today');
+        if (fullDate === selectedDateStr) cls.push('selected');
+
+        const cell = document.createElement('div');
+        cell.className = cls.join(' ');
+        cell.innerHTML = `${d}${hasVisit ? '<div class="cal-dot"></div>' : ''}`;
+        cell.onclick = () => {
+          selectedDateStr = selectedDateStr === fullDate ? null : fullDate;
+          if (selectedDateStr) {
+            document.getElementById('v-datetime').value = `${fullDate}T09:00`;
+          }
+          renderCalendar();
+          renderVisits();
+        };
+        grid.appendChild(cell);
+      }
+    }
+
+    async function saveVisit() {
+      const client = document.getElementById('v-client').value.trim();
+      const phone = document.getElementById('v-phone').value.trim();
+      const datetime = document.getElementById('v-datetime').value;
+      const bay = document.getElementById('v-bay').value;
+      const worker = document.getElementById('v-worker').value;
+      const vehicle = document.getElementById('v-vehicle').value.trim();
+      const note = document.getElementById('v-note').value.trim();
+      const warn = document.getElementById('cal-warning');
+      const btn = document.getElementById('save-visit-btn');
+
+      if (!client || !datetime) {
+        alert('Podaj przynajmniej imię i nazwisko klienta oraz datę i godzinę.');
+        return;
+      }
+
+      const conflict = cloudVisits.find(v => String(v.bay) === String(bay) && v.datetime === datetime);
+      if (conflict) {
+        warn.textContent = `Uwaga: na stanowisku ${bay} jest już zapisana wizyta (${conflict.client}) o tej godzinie.`;
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Zapisuję w chmurze...';
+
+      try {
+        const res = await fetch('/api/visits', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            client, phone, datetime, bay, worker, vehicle, note,
+            senderEndpoint: currentPushEndpoint
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert('Błąd zapisu do chmury: ' + (data.error || 'Sprawdź konfigurację Supabase'));
+        } else {
+          document.getElementById('v-client').value = '';
+          document.getElementById('v-phone').value = '';
+          document.getElementById('v-vehicle').value = '';
+          document.getElementById('v-note').value = '';
+          await loadVisitsFromCloud();
+        }
+      } catch (e) {
+        alert('Błąd sieci podczas zapisu wizyty.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Zapisz wizytę';
+      }
+    }
+
+    async function deleteVisit(id) {
+      try {
+        await fetch(`/api/visits?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+        await loadVisitsFromCloud();
+      } catch {}
+    }
+
+    function renderVisits() {
+      const list = document.getElementById('visits-list');
+      const filterBay = document.getElementById('filter-bay').value;
+      let visits = [...cloudVisits];
+      if (filterBay !== 'all') visits = visits.filter(v => String(v.bay) === filterBay);
+      if (selectedDateStr) visits = visits.filter(v => (v.datetime || '').startsWith(selectedDateStr));
+
+      if (!visits.length) {
+        list.innerHTML = '<div style="color: var(--muted); font-style: italic;">Brak zaplanowanych wizyt.</div>';
+        return;
+      }
+      list.innerHTML = visits.map(v => `
+        <div class="visit-item">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <strong>${v.client}</strong> ${v.phone ? `<span style="color:var(--muted); font-size:0.85rem;">(${v.phone})</span>` : ''}
+              <div style="font-size:0.85rem; color:var(--muted); margin:4px 0;">
+                ${(v.datetime || '').replace('T', ' ')} · ${v.vehicle || '—'}
+              </div>
+              <div style="margin:4px 0;">
+                <span class="badge">Stanowisko ${v.bay}</span>
+                <span class="badge">${v.worker}</span>
+              </div>
+              ${v.note ? `<div style="font-size:0.9rem; margin-top:4px;">${v.note}</div>` : ''}
+            </div>
+            <button class="btn-danger" onclick="deleteVisit('${v.id}')">Usuń</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Invoices
+    function addInvItem() {
+      invItems.push({ desc: '', by: 'Workshop', price: '' });
+      renderInvItems();
+      renderInvoicePreview();
+    }
+
+    function removeInvItem(idx) {
+      if (invItems.length <= 1) return;
+      invItems.splice(idx, 1);
+      renderInvItems();
+      renderInvoicePreview();
+    }
+
+    function renderInvItems() {
+      const container = document.getElementById('inv-items-container');
+      container.innerHTML = invItems.map((it, idx) => `
+        <div class="item-row">
+          <input type="text" placeholder="Opis (np. wymiana klocków)" value="${it.desc}" oninput="invItems[${idx}].desc=this.value; renderInvoicePreview();" />
+          <select onchange="invItems[${idx}].by=this.value; renderInvoicePreview();">
+            <option value="Workshop" ${it.by === 'Workshop' ? 'selected' : ''}>Warsztat</option>
+            <option value="Customer" ${it.by === 'Customer' ? 'selected' : ''}>Klient</option>
+          </select>
+          <input type="number" step="0.01" placeholder="£ kwota" value="${it.price}" oninput="invItems[${idx}].price=this.value; renderInvoicePreview();" />
+          ${invItems.length > 1 ? `<button class="btn-danger" onclick="removeInvItem(${idx})">×</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderInvoicePreview() {
+      const now = new Date();
+      document.getElementById('prev-date').textContent = `${now.getDate()} ${MONTHS_EN[now.getMonth()]} ${now.getFullYear()}`;
+      document.getElementById('prev-client').textContent = document.getElementById('i-client').value.trim() || '—';
+      document.getElementById('prev-vehicle').textContent = document.getElementById('i-vehicle').value.trim() || '—';
+
+      let total = 0;
+      const tbody = document.getElementById('prev-tbody');
+      tbody.innerHTML = invItems.map(it => {
+        const val = parseFloat(it.price) || 0;
+        total += val;
+        return `<tr>
+          <td>${it.desc || '—'}</td>
+          <td>${it.by}</td>
+          <td style="text-align:right;">£${val.toFixed(2)}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('prev-total').textContent = total.toFixed(2);
+    }
+
+    function saveInvoice() {
+      const client = document.getElementById('i-client').value.trim() || 'Klient';
+      const vehicle = document.getElementById('i-vehicle').value.trim();
+      const phone = document.getElementById('i-phone').value.trim();
+      const total = invItems.reduce((sum, it) => sum + (parseFloat(it.price) || 0), 0);
+
+      const history = safeGet('mj_invoices', []);
+      history.unshift({
+        id: Date.now().toString(),
+        date: new Date().toLocaleString('pl-PL'),
+        client,
+        phone,
+        vehicle,
+        items: JSON.parse(JSON.stringify(invItems)),
+        total
+      });
+      safeSet('mj_invoices', history);
+      renderInvHistory();
+      window.print();
+    }
+
+    function clearInvoiceForm() {
+      document.getElementById('i-client').value = '';
+      document.getElementById('i-phone').value = '';
+      document.getElementById('i-vehicle').value = '';
+      invItems = [{ desc: '', by: 'Workshop', price: '' }];
+      renderInvItems();
+      renderInvoicePreview();
+    }
+
+    function printSavedInvoice(id) {
+      const inv = safeGet('mj_invoices', []).find(x => x.id === id);
+      if (!inv) return;
+      document.getElementById('i-client').value = inv.client;
+      document.getElementById('i-phone').value = inv.phone || '';
+      document.getElementById('i-vehicle').value = inv.vehicle || '';
+      invItems = JSON.parse(JSON.stringify(inv.items));
+      renderInvItems();
+      renderInvoicePreview();
+      window.print();
+    }
+
+    function deleteInvoice(id) {
+      const history = safeGet('mj_invoices', []).filter(x => x.id !== id);
+      safeSet('mj_invoices', history);
+      renderInvHistory();
+    }
+
+    function renderInvHistory() {
+      const el = document.getElementById('inv-history');
+      const history = safeGet('mj_invoices', []);
+      if (!history.length) {
+        el.innerHTML = '<div style="color: var(--muted); font-style: italic;">Brak wystawionych faktur.</div>';
+        return;
+      }
+      el.innerHTML = history.map(inv => `
+        <div class="inv-item">
+          <div><strong>${inv.client}</strong> — £${(inv.total || 0).toFixed(2)} <span style="color:var(--muted); font-size:0.8rem;">(${inv.date})</span></div>
+          <div style="margin-top:6px; display:flex; gap:8px;">
+            <button class="btn-secondary" onclick="printSavedInvoice('${inv.id}')">Pobierz ponownie (.pdf)</button>
+            <button class="btn-danger" onclick="deleteInvoice('${inv.id}')">Usuń</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>
